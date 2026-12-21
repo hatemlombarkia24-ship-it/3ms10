@@ -1,0 +1,653 @@
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-image: url(back.png);
+    background-size: cover;
+    font-family: 'Tajawal', sans-serif;
+}
+
+img {
+    width: 20px;
+    height: 20px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2rem auto;
+    padding: 0 5rem;
+    max-width: 1200px;
+}
+
+.navigation ul {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 35px;
+    list-style: none;
+    direction: rtl;
+}
+
+.navigation a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #166534;
+}
+
+.navigation a:hover {
+    color: #22c55e;
+}
+
+.navigation img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+hr {
+    opacity: 50%;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.boy {
+    width: 350px;
+    max-width: 90%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* =========================
+   WELCOME BUTTON
+========================= */
+
+.welcome-btn {
+    display: inline-block;
+    background-color: #22c55e;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    transition: 0.3s;
+    margin-top: 45px;
+    text-decoration: none;
+    position: relative;
+    top: 20px;
+}
+
+.welcome-btn:hover {
+    background-color: #166534;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 60px 30px;
+    direction: rtl;
+}
+
+.about-text {
+    text-align: right;
+    max-width: 450px;
+}
+
+.about h2 {
+    color: #000000;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about-description {
+    font-size: 18px;
+    color: #355b43;
+}
+
+.cv {
+    width: 350px;
+    max-width: 45%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* =========================
+   POPUP
+========================= */
+
+.popup {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 999999;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s, visibility 0.4s;
+}
+
+.popup.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Popup Content */
+
+.popup-content {
+    position: relative;
+    background-color: white;
+    width: 90%;
+    height: 90%;
+    border-radius: 20px;
+    padding: 30px;
+    overflow-y: auto;
+    transform: translateY(100%);
+    transition: transform 0.5s;
+}
+
+.popup.active .popup-content {
+    transform: translateY(0);
+}
+
+/* Close Button */
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    border: none;
+    background: #e8f5eb;
+    color: #267a45;
+    font-size: 30px;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+
+/* =========================
+   FEATURES
+========================= */
+
+.features {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 50px 20px;
+}
+
+.feature-card {
+    background: white;
+    width: 250px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.feature-card img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.feature-card h2 {
+    color: #166534;
+    margin: 15px 0;
+}
+
+.feature-card p {
+    color: #355b43;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+}
+
+/* =========================
+   STUDENTS LIST
+========================= */
+
+.students-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.student-item {
+    padding: 12px;
+    border-radius: 10px;
+    background: #f1f1f1;
+    color: #166534;
+    border: 1px solid #dcfce7;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.student-item:hover {
+    background: #dcfce7;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   STUDENT PROFILE CARD
+========================= */
+
+.student-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    margin: 25px auto;
+    padding: 0;
+    border-radius: 22px;
+    overflow: hidden;
+    background: white;
+    color: #166534;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(22, 101, 52, 0.18);
+    border: 1px solid #dcfce7;
+    animation: slideUp 0.4s ease;
+}
+
+/* Green Header */
+
+.student-card-header {
+    background: linear-gradient(135deg, #166534, #22c55e);
+    padding: 30px 15px 25px;
+    color: white;
+}
+
+.student-card-header img {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.student-card-header h3 {
+    font-size: 25px;
+    margin-top: 12px;
+}
+
+.student-card-header p {
+    color: #dcfce7;
+    margin-top: 5px;
+}
+
+/* Student Information */
+
+.student-card-info {
+    padding: 25px;
+    text-align: right;
+    direction: rtl;
+}
+
+.student-card-info h4 {
+    color: #166534;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.student-info-item {
+    background: #f0fdf4;
+    padding: 13px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    color: #355b43;
+}
+
+/* Return Button */
+
+.student-card button {
+    background: #22c55e;
+    color: white;
+    border: none;
+    padding: 11px 30px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.student-card button:hover {
+    background: #166534;
+    transform: translateY(-2px);
+}
+
+/* Card Animation */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hidden Elements */
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .about {
+        flex-direction: column;
+    }
+
+    .cv {
+        max-width: 90%;
+    }
+
+    header {
+        padding: 0 15px;
+    }
+
+    .navigation ul {
+        gap: 15px;
+    }
+
+    .features {
+        flex-direction: column;
+    }
+
+    .students-list {
+        grid-template-columns: 1fr;
+    }
+
+    .popup-content {
+        width: 95%;
+        height: 95%;
+        padding: 20px;
+    }
+
+    .student-card {
+        max-width: 100%;
+    }
+}
+
+/* ============================= */
+/* Responsive Design - الهواتف */
+/* ============================= */
+
+@media screen and (max-width: 768px) {
+
+    /* الصفحة */
+    body {
+        background-attachment: scroll;
+        overflow-x: hidden;
+    }
+
+    /* القائمة العلوية */
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    /* الواجهة الرئيسية */
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 35px 15px;
+        gap: 25px;
+    }
+
+    .hero img,
+    .boy img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    /* الأزرار */
+    .welcome-btn {
+        padding: 12px 22px;
+        font-size: 15px;
+    }
+
+    /* قسم التعريف */
+    .about {
+        flex-direction: column;
+        padding: 25px 15px;
+        gap: 20px;
+    }
+
+    .about-text {
+        width: 100%;
+        text-align: center;
+    }
+
+    .about-text h2 {
+        font-size: 23px;
+    }
+
+    /* البطاقات */
+    .features {
+        grid-template-columns: 1fr;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .feature-card {
+        width: 100%;
+    }
+
+    /* النوافذ */
+    .popup {
+        padding: 10px;
+    }
+
+    .popup-content {
+        width: 95%;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 15px;
+    }
+
+    /* قائمة التلاميذ */
+    .students-list {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .student-item {
+        width: 100%;
+        font-size: 15px;
+        padding: 12px;
+    }
+
+    /* بطاقة التلميذ */
+    .student-card {
+        width: 100%;
+        max-width: 100%;
+        margin: 15px auto;
+    }
+
+    .student-card-header img {
+        width: 85px;
+        height: 85px;
+    }
+
+    .student-card-header h3 {
+        font-size: 21px;
+    }
+
+    .student-card-info {
+        padding: 18px;
+    }
+
+    .student-card button {
+        width: 100%;
+    }
+
+    /* الصور */
+    img {
+        max-width: 100%;
+    }
+}
+
+/* الهواتف الصغيرة */
+@media screen and (max-width: 480px) {
+
+    header {
+        padding: 12px 8px;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .about-text h2 {
+        font-size: 20px;
+    }
+
+    .popup-content {
+        width: 98%;
+        padding: 12px;
+    }
+
+    .student-card-header {
+        padding: 22px 10px;
+    }
+
+    .student-card-info {
+        padding: 14px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    .hero {
+        padding: 30px 20px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero h1 {
+        width: 100%;
+        max-width: 100%;
+        font-size: 25px;
+        line-height: 1.7;
+        overflow-wrap: break-word;
+        margin: 0 auto 15px;
+    }
+
+    .hero p {
+        width: 100%;
+        max-width: 100%;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+}
+
+/* =========================
+   WEBSITE OWNER
+========================= */
+
+.student-card-header img.owner-avatar {
+    border: 5px solid #facc15;
+    box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.25);
+}
+
+.owner-label {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 18px;
+    background: #facc15;
+    color: #166534;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* رسالة إنجازات القسم */
+.no-achievements {
+    margin: 30px auto;
+    padding: 25px 15px;
+    max-width: 500px;
+    background: #f0fdf4;
+    border: 1px solid #dcfce7;
+    border-radius: 15px;
+    text-align: center;
+    color: #166534;
+    font-size: 18px;
+    font-weight: bold;
+}
